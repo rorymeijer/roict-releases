@@ -43,6 +43,9 @@ Deze repository bevat alleen de releasepakketten. De broncode is niet openbaar.
 
 Wil je niet dat de eerste bezoeker de installatie kan starten? Zet dan vooraf een bestand `storage/install.key` neer met een willekeurig geheim van minimaal 24 tekens.
 
+Zit je achter een proxy: Zet dan in de `public/.htaccess` het volgende erbij:
+# Lokale aanvullingen (behouden door de updater)
+SetEnvIf X-Forwarded-Proto "^https$" HTTPS=on
 ## Bijwerken
 
 Ga in KnowledgeCore naar **Beheer → Updates** en kies **Bijwerken naar …**. De updater haalt het pakket uit deze repository, controleert de SHA-256-controlesom, maakt een databasebackup, plaatst de nieuwe bestanden en voert de databasemigraties uit. Mislukt er iets, dan zet hij de oude bestanden terug. Je hebt hiervoor geen GitHub-token nodig. Je eigen gegevens in `storage/` worden nooit aangeraakt.
