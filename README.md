@@ -1,904 +1,413 @@
-# NotitiaBase
+# Roict
 
-### Jouw kennis. Jouw infrastructuur. Jouw controle.
+### Jouw kennis. Jouw vergaderingen. Jouw infrastructuur.
 
-![Release](https://img.shields.io/github/v/release/rorymeijer/notitiabase-releases?label=Release&color=blue)
-![Downloads](https://img.shields.io/github/downloads/rorymeijer/notitiabase-releases/total?label=Downloads)
+![Release](https://img.shields.io/github/v/release/rorymeijer/roict-releases?label=Release&color=blue)
+![Downloads](https://img.shields.io/github/downloads/rorymeijer/roict-releases/total?label=Downloads)
 ![PHP](https://img.shields.io/badge/PHP-8.3%20%7C%208.4-777BB4?logo=php&logoColor=white)
 ![Database](https://img.shields.io/badge/Database-MySQL%20%7C%20MariaDB-blue)
 ![Hosting](https://img.shields.io/badge/Hosting-Self--hosted-success)
 ![AI](https://img.shields.io/badge/Generatieve%20AI-Niet%20nodig-success)
-![Licentie](https://img.shields.io/badge/Licentie-Proprietary-orange)
+![Ondertekend](https://img.shields.io/badge/Releases-Ondertekend%20(Ed25519)-success)
 ![Gratis](https://img.shields.io/badge/Gratis-15%20gebruikers-success)
 
-**Het professionele self-hosted kennisplatform waarmee organisaties hun kennis centraal beschikbaar, doorzoekbaar en toegankelijk maken. Zonder generatieve AI. Zonder verplichte cloud. Zonder betaalde functiemodules.**
+**Roict is een self-hosted werkplatform voor organisaties: een vaste Base met apps erop. Kennis delen en doorzoeken, vergaderen als bestuur, taken bijhouden, dashboards maken en documenten schrijven, allemaal op je eigen server. Zonder generatieve AI en zonder verplichte cloud.**
 
-NotitiaBase brengt documenten, kennisbanken, websites en bestaande informatiesystemen samen in één centrale omgeving. Stel vragen aan je eigen kennisbank en ontvang controleerbare antwoorden met directe verwijzingen naar de oorspronkelijke bronnen.
-
-| 15 gebruikers | Alle functionaliteiten | Self-hosted | € 0 |
+| 15 gebruikers | Alle apps | Self-hosted | € 0 |
 | :---: | :---: | :---: | :---: |
-| Gratis inbegrepen | Geen betaalmuur | Eigen infrastructuur | Software-instapkosten |
+| Gratis inbegrepen | Zet aan wat je nodig hebt | Eigen infrastructuur | Om te beginnen |
 
-**[Download de nieuwste versie](https://github.com/rorymeijer/notitiabase-releases/releases/latest)** · **[Bekijk alle releases](https://github.com/rorymeijer/notitiabase-releases/releases)**
+**[Download de nieuwste versie](https://github.com/rorymeijer/roict-releases/releases/latest)** · **[Alle releases](https://github.com/rorymeijer/roict-releases/releases)**
+
+> Roict heette eerder **Notitiabase** en daarvoor **KnowledgeCore**. Bestaande installaties werken gewoon door: de ingebouwde updater vindt deze repository vanzelf. Zie [Eerdere namen en oude releases](#eerdere-namen-en-oude-releases).
 
 ---
 
 ## Inhoudsopgave
 
-- [Over NotitiaBase](#over-notitiabase)
-- [Waarom NotitiaBase?](#waarom-notitiabase)
-- [Voor wie is NotitiaBase?](#voor-wie-is-notitiabase)
-- [Hoe werkt NotitiaBase?](#hoe-werkt-notitiabase)
-- [Functionaliteiten](#functionaliteiten)
+- [Wat is Roict?](#wat-is-roict)
+- [De Base en de apps](#de-base-en-de-apps)
+- [Waarom Roict?](#waarom-roict)
+- [Wat de apps doen](#wat-de-apps-doen)
+- [Inloggen en beveiliging](#inloggen-en-beveiliging)
 - [Ondersteunde bestandsformaten](#ondersteunde-bestandsformaten)
-- [Integraties en connectors](#integraties-en-connectors)
-- [Licentiemodel](#licentiemodel)
+- [Licentie en prijs](#licentie-en-prijs)
 - [Systeemvereisten](#systeemvereisten)
 - [Installatie](#installatie)
-- [Docker](#docker)
-- [Reverse proxy](#reverse-proxy)
+- [Download controleren](#download-controleren)
 - [Updates](#updates)
-- [Beveiliging en privacy](#beveiliging-en-privacy)
+- [Docker en reverse proxy](#docker-en-reverse-proxy)
+- [Privacy en verantwoordelijkheid](#privacy-en-verantwoordelijkheid)
 - [Veelgestelde vragen](#veelgestelde-vragen)
-- [Ontwikkeling en releases](#ontwikkeling-en-releases)
+- [Releases in deze repository](#releases-in-deze-repository)
+- [Eerdere namen en oude releases](#eerdere-namen-en-oude-releases)
 - [Softwarelicentie](#softwarelicentie)
 - [English summary](#english-summary)
 
-## Over NotitiaBase
+## Wat is Roict?
 
-Organisaties beschikken over steeds meer informatie. Deze informatie is vaak verspreid over documenten, intranetten, gedeelde mappen, kennisbanken en verschillende applicaties.
+Informatie zit in een organisatie overal: in documenten, wiki's, gedeelde mappen, vergaderstukken, mailtjes en losse lijstjes. Roict brengt dat samen op één plek die je zelf beheert.
 
-Het vinden van de juiste informatie kost daardoor onnodig veel tijd. Bovendien is het niet altijd duidelijk of gevonden informatie betrouwbaar, actueel of volledig is.
+Je begint met de **Base**: inloggen, gebruikers, teams, rechten, beheer, updates en zoeken. Daarop zet je de **apps** aan die je nodig hebt. Een kennisbank met een eigen zoek- en antwoordmachine. Vergaderen voor besturen en raden. Taken en acties. Dashboards. Tekst, rekenbladen en presentaties in de browser.
 
-NotitiaBase brengt deze kennis samen en maakt deze toegankelijk vanuit één centraal platform.
+Alles draait op je eigen server, met PHP en MySQL of MariaDB. Er is geen AI-dienst, zoekserver of GPU nodig.
 
-Het platform combineert:
+## De Base en de apps
 
-- Kennismanagement.
-- Documentbeheer.
-- Informatieontsluiting.
-- Vraaggestuurd zoeken.
-- Brongebonden antwoorden.
-- Kennisintegraties.
-- Gebruikers- en rechtenbeheer.
-- Organisatiebreed beheer.
+Sinds versie **0.9.42** is elke functie van Roict een app. De Base zelf doet alleen het werk dat elke organisatie nodig heeft:
 
-NotitiaBase beschikt over een eigen zoek- en antwoordmachine, ontwikkeld zonder afhankelijkheid van generatieve AI, grote taalmodellen of externe zoekdiensten.
+- Inloggen met wachtwoord, tweestapsverificatie en passkeys.
+- Gebruikers, teams, rollen en rechten.
+- Beheer, App Store, licenties, huisstijl en logboeken.
+- De ingebouwde updater en back-ups.
+- Een startpagina met een tegel per app en zoeken over alle apps tegelijk.
 
-De software draait binnen jouw eigen hostingomgeving, zodat jouw organisatie zelf bepaalt waar de informatie wordt opgeslagen en wie toegang krijgt.
+Een beheerder zet apps aan en uit in **Beheer → App Store**. Een app die uit staat verdwijnt uit het menu, de rechten en de zoekresultaten, maar de gegevens blijven bewaard. Zet je hem weer aan, dan staat alles er weer.
 
-## Waarom NotitiaBase?
+Bij een nieuwe installatie kies je in de installer welke apps je meteen wilt gebruiken; **Roict Know** (Kennis) staat al aangevinkt. Bestaande installaties houden na de update alles zoals het was.
 
-### Controleerbare antwoorden
-
-Antwoorden worden opgebouwd uit bestaande passages binnen jouw kennisbronnen.
-
-Gebruikers kunnen direct terug naar het oorspronkelijke document, de betreffende documentversie en de relevante passage.
-
-### Geen generatieve AI
-
-NotitiaBase gebruikt geen generatieve AI of externe taalmodellen voor het beantwoorden van vragen.
-
-De antwoordmachine werkt deterministisch: dezelfde vraag op dezelfde inhoud levert onder dezelfde instellingen hetzelfde antwoord op.
-
-### Volledig self-hosted
-
-Installeer NotitiaBase op je eigen server, virtuele machine, Docker-omgeving of geschikte webhosting.
-
-Er is geen verplichte externe cloudomgeving nodig.
-
-### Eén platform voor alle kennis
-
-Combineer verschillende documenten, websites en informatiesystemen binnen centrale kennisbanken en werkruimtes.
-
-### Professioneel gebruikersbeheer
-
-Beheer gebruikers, rollen, toegangsrechten, authenticatiemethoden en gebruikerslicenties vanuit één centrale beheeromgeving.
-
-### Geen betaalde functiemodules
-
-Alle functionaliteiten zijn beschikbaar voor iedere installatie.
-
-Je betaalt uitsluitend wanneer je meer gebruikerscapaciteit nodig hebt.
-
-### Beperkte infrastructuurvereisten
-
-NotitiaBase draait op PHP en MySQL of MariaDB.
-
-Een afzonderlijke zoekserver, AI-server, GPU of Node.js-omgeving is niet vereist.
-
-## Voor wie is NotitiaBase?
-
-NotitiaBase is geschikt voor organisaties en professionals die hun informatievoorziening beter willen organiseren en ontsluiten.
-
-| Doelgroep | Mogelijke toepassing |
+| App | Wat het is |
 |---|---|
-| Bedrijven | Centrale bedrijfskennis en interne documentatie |
-| Overheidsorganisaties | Beleid, regelgeving, procedures en werkinstructies |
-| IT-afdelingen | Technische documentatie en beheerinformatie |
-| Functioneel beheer | Applicatiekennis, processen en gebruikershandleidingen |
-| Servicedesks | Kennisartikelen, oplossingen en ondersteuning |
-| HR-afdelingen | Personeelsregelingen en interne procedures |
-| Onderwijsinstellingen | Lesmateriaal, handleidingen en institutionele kennis |
-| Projectteams | Projectdocumentatie en kennisoverdracht |
-| Verenigingen | Reglementen, bestuursinformatie en documentatie |
-| Kleine ondernemingen | Centrale opslag en ontsluiting van bedrijfskennis |
-| Particulieren | Persoonlijke kennisbanken en documentatie |
+| **Roict Know** | Kennis: kennisbanken, documenten, zoeken en gesprekken met controleerbare antwoorden |
+| **Roict Meet** | Vergaderen voor besturen en raden: agenda's, stukken, notulen, stemmen en het vergaderboek |
+| **Roict Do** | Taken en acties, ook de actiepunten uit vergaderingen |
+| **Roict Insight** | Dashboards en grafieken van je eigen gegevens (bèta) |
+| **Roict Write / Sheets / Show** | Word-, Excel- en PowerPoint-bestanden maken en samen bewerken in de browser |
+| **Roict Graph** | Kennisgraaf: verbanden tussen personen, systemen en begrippen |
+| **Roict Connect** | Connectors naar Confluence, Jira, MediaWiki, websites en meer |
+| **Roict Spaces** | Werkruimtes: kennisbanken en leden bundelen per team of project |
+| **Roict Digest** | Samenvattingen van documenten |
+| **Roict Calc** | Rekenmachine met eenheden en formules |
+| **Roict Guide** | De ingebouwde handleiding, doorzoekbaar in Know |
 
-## Hoe werkt NotitiaBase?
+Ook de zakelijke inlogmethoden (SAML, AD FS, OpenID Connect, LDAP en SCIM) zijn apps. Wachtwoord en tweestapsverificatie horen bij de Base en staan altijd aan.
 
-NotitiaBase maakt bestaande informatie toegankelijk via een eigen zoek- en antwoordmachine.
+Er staan meer apps op de planning, zoals Review, Pulse, Forms, Flow, Poll, Records, Vault en Portal. Je ziet ze als "In ontwikkeling" in de App Store.
 
-### 1. Verzamel informatie
+## Waarom Roict?
 
-Importeer documenten of verbind bestaande informatiebronnen met NotitiaBase.
+**Controleerbare antwoorden.** Roict Know bouwt antwoorden op uit bestaande passages in je eigen documenten. Je klikt door naar het document, de versie en de passage.
 
-### 2. Organiseer kennis
+**Geen generatieve AI.** Er gaat niets naar een taalmodel of externe AI-dienst. De antwoordmachine is deterministisch: dezelfde vraag op dezelfde inhoud geeft hetzelfde antwoord.
 
-Verdeel informatie over kennisbanken en werkruimtes. Bepaal welke gebruikers toegang krijgen tot welke informatie.
+**Volledig self-hosted.** Installeer Roict op je eigen server, een VM, in Docker of op gewone webhosting. Jij bepaalt waar de gegevens staan.
 
-### 3. Verwerk en indexeer
+**Alleen wat je nodig hebt.** Gebruik je alleen Vergaderen? Zet dan alleen Roict Meet aan. Het menu blijft rustig en gebruikers zien alleen wat ze mogen.
 
-NotitiaBase verwerkt de beschikbare documenten en maakt relevante tekstpassages doorzoekbaar.
+**Veilig bijwerken.** Elke release is ondertekend. De updater controleert de handtekening en de checksum, maakt een back-up en zet bij problemen de bestanden terug.
 
-### 4. Stel een vraag
+**Weinig eisen aan de server.** PHP en MySQL of MariaDB. Geen aparte zoekserver, AI-server, GPU of Node.js.
 
-Gebruikers kunnen in natuurlijke taal vragen stellen aan de beschikbare kennisbanken.
+## Wat de apps doen
 
-### 5. Ontvang een controleerbaar antwoord
+### Roict Know (Kennis)
 
-De antwoordmachine zoekt relevante informatie en stelt een antwoord samen op basis van bestaande bronpassages.
+- Meerdere kennisbanken met eigenaren, leden en rechten.
+- Documenten met versies, hoofdstukken, opmerkingen en archief.
+- Een eigen zoekmachine en antwoordmachine, zonder AI.
+- Gesprekken met vervolgvragen, klikbare bronnen en letterlijke passages.
+- Gedeelde gesprekken met opmerkingen en @vermeldingen.
+- Gesprekken versleuteld opgeslagen.
+- Antwoordsjablonen en een benchmark voor de zoekkwaliteit.
 
-### 6. Controleer de oorspronkelijke bron
+### Roict Meet (Vergaderen)
 
-Open het oorspronkelijke document, de documentversie of de relevante passage om de informatie te controleren.
+- Vergaderorganen met voorzitter, secretaris, leden en gasten (ook gasten per vergadering).
+- Agenda's, vergaderstukken en een ingebouwde PDF-viewer.
+- Uitnodigingen per mail met agenda-bestand (.ics), aanwezigheid en afmelden.
+- Notulen per agendapunt, vaststellen en definitief sluiten; export als PDF of Word.
+- Stemmen, open of geheim, met uitslag pas na sluiten.
+- Jaarplanning en series van vergaderingen.
+- Het vergaderboek als PDF in je eigen huisstijl.
+- Vastgestelde stukken doorzoekbaar in Know, alleen voor wie ze mag zien.
 
-### 7. Stel vervolgvragen
+### Roict Do (Taken en acties)
 
-Gebruik gesprekken om verder te zoeken binnen de beschikbare kennis.
+- Eigen taken en actiepunten uit vergaderingen op één lijst.
+- Eigenaar, deadline en status, met herinneringen.
 
-### Wat NotitiaBase niet doet
+### Roict Insight (bèta)
 
-NotitiaBase is geen generatieve AI-chatbot.
+- Datasets uit CSV, Excel of een tabel in een document.
+- Grafieken en dashboards bouwen door te klikken.
+- Delen, als PDF exporteren en meldingen bij drempelwaarden.
 
-Het platform:
+### Roict Write, Sheets en Show
 
-- Genereert geen nieuwe feiten met een taalmodel.
-- Gebruikt geen externe AI-dienst voor het beantwoorden van vragen.
-- Beschikt niet automatisch over informatie die niet in de beschikbare kennisbronnen aanwezig is.
-- Garandeert niet dat ieder antwoord volledig of inhoudelijk juist is.
+- Word-documenten, Excel-bestanden met formules en PowerPoint-dia's maken in de browser.
+- Samen bewerken en presenteren, met de rechten uit de kennisbank.
 
-De kwaliteit van antwoorden is afhankelijk van de beschikbare broninformatie, de kwaliteit van documenten, de zoekvraag en de instellingen van de antwoordmachine.
+### Roict Connect (Connectors)
 
-## Functionaliteiten
+| Bron | Toepassing |
+|---|---|
+| Atlassian Confluence | Pagina's en documentatie |
+| Atlassian Jira | Issues en projectinformatie (Cloud en Data Center) |
+| MediaWiki | Wiki's en kennisartikelen |
+| Websites | Webpagina's en online documentatie |
+| RSS en Atom | Nieuws en informatiefeeds |
+| WebDAV | Externe documentopslag |
+| REST | Eigen en externe bronnen |
 
-### Kennismanagement
+Connectors synchroniseren volgens een planning. Verwijder je een connector, dan kies je of de documenten blijven of naar het archief gaan.
 
-- Meerdere kennisbanken.
-- Werkruimtes voor teams en afdelingen.
-- Organisatie van kennis per onderwerp.
-- Documentbeheer.
-- Documentversies.
-- Documentarchivering.
-- Eigenaarschap van kennisbanken.
-- Ledenbeheer.
-- Deelrechten en toegangsrechten.
-- Kennisgraaf voor relaties tussen onderwerpen.
+### De Base
 
-### Zoeken en antwoorden
+- Startpagina met een tegel per app en zoeken over alle apps.
+- Gebruikersbeheer, ook meerdere accounts tegelijk, uitnodigingen per mail en tijdelijke wachtwoorden.
+- Teams, rollen en een rechtenbeleid per organisatie.
+- Beheeroverzicht met gezondheidsscore, taken, auditlog en applicatielog.
+- Huisstijl: logo, kleuren en de productnaam.
+- Directe links naar elke pagina.
+- Ingebouwde updater, back-ups (ook versleuteld) en terugzetten naar een oudere versie.
 
-- Eigen zoekmachine.
-- Eigen antwoordmachine.
-- Zoeken binnen documentpassages.
-- Vraaggestuurde kennisontsluiting.
-- Gesprekken met vervolgvragen.
-- Controleerbare antwoorden.
-- Letterlijke bronpassages.
-- Klikbare bronverwijzingen.
-- Verwijzingen naar documentversies.
-- Configureerbare antwoordsjablonen.
-- Benchmarking van zoekkwaliteit.
+## Inloggen en beveiliging
 
-### Documentimport
-
-- Importeren van bestaande documenten.
-- Ondersteuning voor verschillende Office-formaten.
-- Importeren van PDF-documenten met tekstlaag.
-- Importeren van gestructureerde gegevens.
-- Importeren van webdocumenten.
-- Importeren van e-mailbestanden.
-
-### Integraties
-
-- Website-import en crawling.
-- Atlassian Confluence.
-- Atlassian Jira.
-- MediaWiki.
-- RSS en Atom.
-- WebDAV.
-- REST-bronnen.
-- Geplande synchronisatie.
-- Beheer van connectors.
-- Synchronisatiegeschiedenis.
-- Archiveren van geïmporteerde documenten.
-
-### Gebruikersbeheer
-
-- Centraal gebruikersbeheer.
-- Gebruikersrollen.
-- Toegangsrechten.
-- Organisatiegebonden rechtenbeleid.
-- Meerdere gebruikers tegelijkertijd aanmaken.
-- Uitnodigingen per e-mail.
-- Tijdelijke startwachtwoorden.
-- Activeren en deactiveren van accounts.
-- Centraal gebruikerslicentiebeheer.
-
-### Authenticatie
-
-- Lokale gebruikersaccounts.
-- LDAP.
-- AD FS.
-- SAML.
-- OpenID Connect (OIDC).
-- Tweestapsverificatie.
-- Verplichte tweestapsverificatie.
-
-### Systeembeheer
-
-- Centrale beheeromgeving.
-- Systeemstatus.
-- Taakbeheer.
-- Auditlogging.
-- Beheer van gebruikerslicenties.
-- Beheer van connectors.
-- Benchmarking van zoekkwaliteit.
-- Ingebouwde updater.
-- Databasebackups tijdens updates.
-- Herstelmechanisme voor applicatiebestanden.
-
-### Beveiliging
-
-- Rolgebaseerde toegangsrechten.
-- Rechtenbeleid per organisatie.
-- Tweestapsverificatie.
-- Versleutelde opslag van koppelingsgegevens.
-- Auditregistratie.
-- HTTPS-ondersteuning.
-- SHA-256-controle van updatepakketten.
-- Optionele beveiliging van de initiële installatie.
+- Lokale accounts met wachtwoord.
+- Tweestapsverificatie, ook verplicht te stellen, en passkeys.
+- SAML, AD FS, OpenID Connect en LDAP als apps; SCIM om accounts automatisch bij te werken.
+- Automatische schermvergrendeling na een tijd zonder activiteit.
+- IP-filter, blokkade na te veel mislukte pogingen en overzicht van actieve sessies.
+- Versleutelde opslag van gesprekken en koppelgegevens.
+- Versleutelde back-ups.
+- Auditlog van beheeracties.
+- Ondertekende releases: de updater installeert alleen pakketten met een geldige handtekening.
 
 ## Ondersteunde bestandsformaten
 
-NotitiaBase ondersteunt verschillende gangbare bestandsformaten.
-
-| Categorie | Bestandsformaten |
+| Categorie | Formaten |
 |---|---|
-| Tekstbestanden | TXT |
-| Markdown | MD |
-| Microsoft Word | DOCX |
-| Microsoft Excel | XLSX |
-| Microsoft PowerPoint | PPTX |
-| PDF-documenten | PDF met tekstlaag |
+| Tekst | TXT, MD |
+| Microsoft Office | DOCX, XLSX, PPTX |
+| PDF | PDF met tekstlaag |
 | Tabellen | CSV |
 | Gestructureerde gegevens | JSON, XML |
-| Webdocumenten | HTML |
+| Web | HTML |
 | E-mail | EML |
 
-Voor PDF-documenten is een beschikbare tekstlaag vereist. Gescande documenten zonder tekstlaag moeten vooraf worden voorzien van tekstherkenning (OCR).
+Een gescande PDF zonder tekstlaag moet eerst door tekstherkenning (OCR).
 
-Afhankelijk van het bestandsformaat kunnen aanvullende PHP-extensies nodig zijn.
+## Licentie en prijs
 
-## Integraties en connectors
+**Roict is gratis voor 15 gebruikers, ook voor commercieel gebruik.** Alle apps zijn op dit moment inbegrepen.
 
-NotitiaBase kan bestaande informatiebronnen ontsluiten zonder dat alle informatie handmatig opnieuw hoeft te worden ingevoerd.
+Heb je meer gebruikers nodig? Dan voeg je licentiecodes toe in **Beheer → Licenties**. Je hoeft niet opnieuw te installeren of over te stappen naar een andere editie.
 
-| Integratie | Toepassing |
-|---|---|
-| Atlassian Confluence | Kennisbanken, documentatie en pagina's |
-| Atlassian Jira | Issues, projectinformatie en beheerkennis |
-| MediaWiki | Wiki's en kennisartikelen |
-| Websites | Webpagina's en online documentatie |
-| RSS | Nieuws en informatiefeeds |
-| Atom | Gestructureerde informatiefeeds |
-| WebDAV | Externe documentopslag |
-| REST | Eigen en externe informatiebronnen |
+- Iedere actieve gebruiker gebruikt één plek.
+- Een gedeactiveerd account geeft zijn plek vrij.
+- Licentiecodes zijn ondertekend en worden offline gecontroleerd. Roict belt niet naar huis.
+- Updates blijven altijd beschikbaar.
 
-Connectors kunnen worden beheerd vanuit NotitiaBase en ondersteunen, afhankelijk van de bron, geplande synchronisatie.
+Roict kan per app een licentie vragen. Op dit moment is elke app gratis; als dat verandert, staat het in de releasenotes en in de App Store.
 
-Bij het verwijderen van een connector kunnen bestaande geïmporteerde documenten behouden blijven of worden verplaatst naar het archief.
-
-## Licentiemodel
-
-### Eén platform. Alle functionaliteiten.
-
-NotitiaBase kent geen beperkte gratis editie, afzonderlijke Enterprise-editie of betaalde functiemodules.
-
-Iedere installatie biedt toegang tot hetzelfde volledige kennisplatform.
-
-Het enige verschil tussen gratis en betaalde gebruikerscapaciteit is het aantal beschikbare gebruikerslicenties.
-
-### Gratis starten
-
-NotitiaBase is gratis te gebruiken met maximaal 15 gebruikers.
-
-Alle functionaliteiten zijn inbegrepen, waaronder zakelijke authenticatiemethoden, connectors, gebruikersbeheer, beveiliging en de volledige zoek- en antwoordmachine.
-
-### Uitbreiden wanneer dat nodig is
-
-Heeft jouw organisatie meer dan 15 gebruikers nodig? Dan kan de gebruikerscapaciteit worden uitgebreid met aanvullende licenties.
-
-Je hoeft hiervoor niet over te stappen naar een andere producteditie of een nieuwe installatie uit te voeren.
-
-| Functionaliteit | Gratis | Met aanvullende licenties |
-|---|:---:|:---:|
-| Gebruikers | Maximaal 15 | Uitbreidbaar |
-| Kennisbanken | ✓ | ✓ |
-| Werkruimtes | ✓ | ✓ |
-| Zoekmachine | ✓ | ✓ |
-| Antwoordmachine | ✓ | ✓ |
-| Documentimport | ✓ | ✓ |
-| Connectors | ✓ | ✓ |
-| Kennisgraaf | ✓ | ✓ |
-| Gesprekken | ✓ | ✓ |
-| LDAP | ✓ | ✓ |
-| AD FS | ✓ | ✓ |
-| SAML | ✓ | ✓ |
-| OpenID Connect | ✓ | ✓ |
-| Tweestapsverificatie | ✓ | ✓ |
-| Auditlogging | ✓ | ✓ |
-| Gebruikersbeheer | ✓ | ✓ |
-| Rechtenbeheer | ✓ | ✓ |
-| Ingebouwde updater | ✓ | ✓ |
-| Self-hosted installatie | ✓ | ✓ |
-| Alle overige functionaliteiten | ✓ | ✓ |
-
-### Gebruikerslicenties beheren
-
-Gebruikerslicenties worden centraal beheerd via **Beheer → Licenties**.
-
-Iedere actieve gebruiker heeft een beschikbare gebruikerslicentie nodig.
-
-Wanneer alle beschikbare licenties in gebruik zijn, kunnen aanvullende licenties worden toegevoegd of bestaande licenties worden vrijgegeven.
-
-Het deactiveren van een gebruikersaccount geeft de bijbehorende licentie vrij.
-
-**Dezelfde software. Dezelfde mogelijkheden. Alleen meer gebruikers.**
+Er is geen support; er is een uitgebreide ingebouwde handleiding (Roict Guide). De volledige voorwaarden staan in de licentie die bij elk pakket zit (`LICENSE`).
 
 ## Systeemvereisten
-
-NotitiaBase is ontwikkeld voor gangbare PHP-webhostingomgevingen.
-
-### Minimale softwarevereisten
 
 | Onderdeel | Vereiste |
 |---|---|
 | PHP | 8.3 of 8.4 |
-| MySQL | 8.0 of hoger |
-| MariaDB | 10.11 of hoger |
+| Database | MySQL 8.0+ of MariaDB 10.11+ (één van beide) |
 | Webserver | Apache of Nginx |
 | Verbinding | HTTPS |
-| Zoekserver | Niet vereist |
-| Node.js | Niet vereist |
-| AI-infrastructuur | Niet vereist |
-| GPU | Niet vereist |
+| Zoekserver, Node.js, AI, GPU | Niet nodig |
 
-MySQL en MariaDB zijn alternatieven. Je hebt slechts één van beide databasesystemen nodig.
+**Verplichte PHP-extensies:** `pdo_mysql`, `mbstring`, `fileinfo`, `json`.
 
-### Verplichte PHP-extensies
+**Aanbevolen:** `intl`, `dom`, `libxml`, `curl`, `openssl`, `sodium`, `zlib`, `zip`, `gd`.
 
-- `pdo_mysql`
-- `mbstring`
-- `fileinfo`
-- `json`
-
-### Aanbevolen PHP-extensies
-
-- `intl`
-- `dom`
-- `libxml`
-- `curl`
-- `openssl`
-- `zlib`
-- `zip`
-
-### Aanvullende vereisten per functionaliteit
-
-| Functionaliteit | Benodigde extensies |
+| Functie | Extensies |
 |---|---|
-| Automatische updates | curl en zlib of zip |
-| HTML- en XML-import | dom en libxml |
-| Office-documentimport | dom en zip |
-| Website-import | curl |
-| Externe connectors | curl |
-| Internationale tekstverwerking | intl |
+| Automatische updates (met handtekening) | `curl`, `sodium` en `zip` of `zlib` |
+| Office- en HTML-import | `dom`, `libxml`, `zip` |
+| Connectors en website-import | `curl` |
+| Logo's in PDF's | `gd` |
 
-De ingebouwde installatieomgeving controleert automatisch de beschikbare PHP-extensies en systeemvereisten.
+De installer controleert dit allemaal en zegt per punt wat je moet doen.
 
-### Apache
-
-Bij gebruik van Apache zijn de volgende instellingen vereist voor de meegeleverde `.htaccess`-configuratie:
-
-- `mod_rewrite`
-- `AllowOverride All`
-
-### Nginx
-
-Bij gebruik van Nginx moeten URL-routing en toegangsbeperkingen worden geconfigureerd in de webserverconfiguratie.
-
-Nginx verwerkt geen `.htaccess`-bestanden.
-
-### Hardware
-
-De benodigde hoeveelheid geheugen, opslagruimte en processorkracht is afhankelijk van:
-
-- Het aantal gebruikers.
-- Het aantal kennisbanken.
-- Het aantal documenten.
-- De grootte van geïmporteerde bestanden.
-- Het aantal gelijktijdige zoekopdrachten.
-- De frequentie van synchronisaties.
-
-NotitiaBase vereist geen gespecialiseerde AI-hardware.
+**Apache** heeft `mod_rewrite` en `AllowOverride All` nodig voor de meegeleverde `.htaccess`. **Nginx** leest geen `.htaccess`: zet de routering en toegangsregels in de serverconfiguratie.
 
 ## Installatie
 
-### Stap 1 — Download NotitiaBase
+1. **Download** `roict-X.Y.Z.zip` van de [nieuwste release](https://github.com/rorymeijer/roict-releases/releases/latest). Het pakket bevat alle PHP-bibliotheken; Composer is niet nodig.
+2. **Controleer** de download (zie hieronder).
+3. **Pak uit** en upload alles naar je server, ook verborgen bestanden zoals `.htaccess`.
+4. **Zet de documentroot** van je (sub)domein op de map `public/`. Alleen die map hoort via internet bereikbaar te zijn. Gebruikt je hoster een vaste map zoals `public_html/`, zet daar dan de inhoud van `public/` en de rest ernaast, buiten de webroot.
+5. **Open** `https://jouw-domein/install.php`. De installer controleert PHP, extensies, HTTPS, schrijfrechten en de mapindeling.
+6. **Vul de database in.** Bestaat de database nog niet, dan maakt Roict hem aan als de gebruiker dat mag.
+7. **Kies je apps.** Roict Know staat aangevinkt; de rest kun je later altijd aanzetten.
+8. **Maak het eerste beheerdersaccount** aan, met een sterk en uniek wachtwoord.
+9. **Stel de cron of webcron in** die de installer aan het eind laat zien.
 
-Download het nieuwste installatiepakket via:
+Wil je voorkomen dat een vreemde de installatie start? Zet dan vooraf een willekeurig geheim van minstens 24 tekens in `storage/install.key`.
 
-**[GitHub Releases](https://github.com/rorymeijer/notitiabase-releases/releases/latest)**
+## Download controleren
 
-Iedere release bevat:
+Elke release heeft drie bestanden:
 
-- `notitiabase-X.Y.Z.zip`
-- `notitiabase-X.Y.Z.zip.sha256`
+| Bestand | Wat het is |
+|---|---|
+| `roict-X.Y.Z.zip` | Het volledige installatiepakket |
+| `roict-X.Y.Z.zip.sha256` | De SHA-256-checksum |
+| `roict-X.Y.Z.zip.sig` | De Ed25519-handtekening van de uitgever |
 
-Het ZIP-bestand bevat het volledige installatiepakket, inclusief de benodigde PHP-dependencies.
+**Checksum controleren**
 
-Composer is niet vereist op de doelomgeving.
+```sh
+# Linux
+sha256sum -c roict-X.Y.Z.zip.sha256
+# macOS
+shasum -a 256 -c roict-X.Y.Z.zip.sha256
+```
 
-### Stap 2 — Controleer de download
+```powershell
+# Windows
+(Get-FileHash roict-X.Y.Z.zip -Algorithm SHA256).Hash
+# vergelijk met de waarde in roict-X.Y.Z.zip.sha256
+```
 
-Controleer bij voorkeur de SHA-256-controlesom van het installatiepakket voordat je het uitpakt.
+**Handtekening controleren**
 
-Vergelijk de berekende SHA-256-waarde met de waarde uit het bijbehorende `.sha256`-bestand.
+Na het uitpakken kun je de handtekening controleren met het meegeleverde script (PHP met `sodium`):
 
-### Stap 3 — Pak het installatiepakket uit
+```sh
+php bin/verify-release.php /pad/naar/roict-X.Y.Z.zip /pad/naar/roict-X.Y.Z.zip.sig
+```
 
-Pak het ZIP-bestand uit en upload de bestanden naar je hostingomgeving.
+Je ziet `Handtekening klopt.` als het pakket echt van de uitgever komt en onderweg niet is veranderd.
 
-Zorg ervoor dat verborgen bestanden, waaronder `.htaccess`, worden meegenomen.
+De openbare sleutel waarmee releases worden ondertekend:
 
-### Stap 4 — Configureer de documentroot
+```
+Hh/9JokxTAQIeHjjVFFIu+pp6DwKhuDKbA+F0raFAEo=
+```
 
-Configureer de documentroot van het domein of subdomein naar de map `public/`.
-
-Alleen de inhoud van de publieke map hoort rechtstreeks via de webserver bereikbaar te zijn.
-
-Applicatiebestanden, configuratiebestanden en interne opslag mogen niet rechtstreeks via het internet toegankelijk zijn.
-
-Wanneer je hostingprovider een vaste webroot gebruikt, zoals `public_html/`, plaats dan de publieke bestanden daarin en de overige applicatiemappen buiten de webroot, overeenkomstig de installatie-instructies.
-
-### Stap 5 — Start de installatie
-
-Open in je browser:
-
-`https://jouw-domein/install.php`
-
-De installatieomgeving controleert onder andere:
-
-- De PHP-versie.
-- De beschikbare PHP-extensies.
-- De databaseverbinding.
-- De hostingomgeving.
-- HTTPS.
-- De benodigde bestandsrechten.
-
-### Stap 6 — Configureer de database
-
-Vul de databasegegevens in:
-
-- Databasehost.
-- Databasenaam.
-- Databasegebruiker.
-- Databasewachtwoord.
-
-Wanneer de database nog niet bestaat, kan NotitiaBase deze aanmaken als de databasegebruiker hiervoor voldoende rechten heeft.
-
-### Stap 7 — Maak een beheerdersaccount aan
-
-Maak tijdens de installatie het eerste beheerdersaccount aan.
-
-Gebruik een sterk en uniek wachtwoord.
-
-### Stap 8 — Rond de installatie af
-
-Volg de resterende stappen van de installatieomgeving.
-
-Configureer vervolgens de cron- of webcronopdracht die na de installatie wordt getoond.
-
-NotitiaBase is daarna klaar voor gebruik.
-
-### Beveiligde initiële installatie
-
-Om te voorkomen dat een ongeautoriseerde bezoeker de installatie start, kan vooraf het volgende bestand worden aangemaakt:
-
-`storage/install.key`
-
-Plaats hierin een willekeurig geheim van minimaal 24 tekens.
-
-## Docker
-
-NotitiaBase kan worden uitgevoerd in een Docker-omgeving met PHP, Apache of een andere geschikte webserver en MySQL of MariaDB.
-
-### Aandachtspunten
-
-- Configureer de documentroot naar de map `public/`.
-- Zorg voor persistente opslag van applicatiegegevens.
-- Gebruik persistente databaseopslag.
-- Configureer de vereiste PHP-extensies.
-- Zorg voor correcte bestandsrechten.
-- Maak regelmatig backups.
-- Configureer HTTPS via de webserver of reverse proxy.
-
-### Ingebouwde updater gebruiken
-
-Wanneer je de ingebouwde updater gebruikt, moeten de benodigde applicatiebestanden schrijfbaar zijn voor het PHP-proces.
-
-Mount de betreffende applicatiebestanden niet als read-only wanneer deze door de updater moeten kunnen worden gewijzigd.
-
-Beperk schrijfrechten waar mogelijk tot de bestanden en mappen waarvoor deze noodzakelijk zijn.
-
-### Immutable containers
-
-Wanneer je applicatiecode uitsluitend read-only wilt aanbieden, kun je updates uitvoeren door een nieuwe release uit te pakken of een nieuw containerimage te bouwen.
-
-Zorg ervoor dat bestaande gegevens en configuratie behouden blijven en dat eventuele databasemigraties correct worden uitgevoerd.
-
-## Reverse proxy
-
-NotitiaBase kan achter een reverse proxy worden uitgevoerd, waaronder:
-
-- Caddy.
-- Nginx.
-- Apache.
-- Traefik.
-
-Bij HTTPS-terminatie op de reverse proxy moet de oorspronkelijke HTTPS-status correct worden doorgegeven aan de applicatie.
-
-Hiervoor wordt doorgaans de header `X-Forwarded-Proto` gebruikt.
-
-Bij Apache kan, indien passend binnen de proxyconfiguratie, de volgende lokale aanvulling worden gebruikt:
-
-    # Lokale aanvullingen (behouden door de updater)
-    SetEnvIf X-Forwarded-Proto "^https$" HTTPS=on
-
-NotitiaBase ondersteunt daarnaast proxyconfiguratie via:
-
-`storage/proxy.json`
-
-Vertrouw forwarded headers uitsluitend wanneer deze afkomstig zijn van een vertrouwde reverse proxy. Voorkom dat externe gebruikers rechtstreeks vervalste forwarded headers kunnen aanbieden aan de applicatie.
+De ingebouwde updater doet beide controles automatisch.
 
 ## Updates
 
-NotitiaBase beschikt over een ingebouwde updater waarmee nieuwe releases vanuit de beheeromgeving kunnen worden geïnstalleerd.
-
-### Bijwerken vanuit de beheeromgeving
-
-Ga naar:
-
-**Beheer → Updates**
-
-Selecteer de gewenste beschikbare update en volg de instructies.
+Roict werkt zichzelf bij vanuit **Beheer → Updates en backups**. Een GitHub-token is niet nodig.
 
 De updater:
 
-1. Controleert beschikbare releases.
-2. Downloadt het installatiepakket.
-3. Controleert de SHA-256-controlesom.
-4. Maakt een databasebackup.
-5. Installeert de nieuwe applicatiebestanden.
-6. Voert benodigde databasemigraties uit.
-7. Ondersteunt het terugzetten van applicatiebestanden wanneer een update mislukt.
+1. Zoekt nieuwe releases in deze repository.
+2. Downloadt het pakket.
+3. Controleert de handtekening en de SHA-256-checksum.
+4. Zet Roict even in onderhoudsmodus en maakt een databaseback-up.
+5. Vervangt de programmabestanden; je instellingen en `storage/` blijven staan.
+6. Voert de databasemigraties uit.
+7. Zet bij een fout de oude bestanden terug.
 
-Een GitHub-token is hiervoor niet vereist.
+Met SSH kan het ook vanaf de commandline, in de hoofdmap van de installatie:
 
-### Bijwerken via de commandline
+```sh
+php bin/update.php run
+```
 
-Wanneer SSH-toegang beschikbaar is, kan de updater ook worden gestart vanuit de hoofdmap van de installatie:
+Blijft de server na een onderbroken update in onderhoud hangen, dan rond je hem af met `php bin/update.php continue`.
 
-    php bin/update.php run
+**Terugzetten naar een oudere versie** kan in hetzelfde scherm, maar niet altijd. Elke release noemt in de notes een `min-downgrade`: de oudste versie waar je nog veilig naar terug kunt. Sommige migraties zijn eenrichtingsverkeer.
 
-### Backups
+**Back-ups.** De update-back-up vervangt geen eigen back-upplan. Bewaar regelmatig een kopie van de database, `storage/` en je configuratie. Gebruik je versleutelde back-ups, bewaar `storage/backup.key` dan apart.
 
-Maak voorafgaand aan belangrijke updates altijd een onafhankelijke backup van:
+## Docker en reverse proxy
 
-- De database.
-- De applicatiebestanden.
-- De configuratiebestanden.
-- De interne opslag.
-- Geïmporteerde documenten.
+Roict draait prima in Docker met PHP, een webserver en MySQL of MariaDB. Let op:
 
-De ingebouwde updatebackup is geen vervanging voor een volledige backup- en herstelstrategie.
+- Documentroot naar `public/`.
+- Blijvende opslag voor `storage/` en de database.
+- Wil je de ingebouwde updater gebruiken, dan moeten de programmabestanden schrijfbaar zijn voor PHP. Bij een read-only image werk je bij door een nieuw image te bouwen met de nieuwe release; de migraties lopen bij de eerste start.
 
-### Downgrades
+Achter een reverse proxy (Caddy, Nginx, Apache, Traefik) moet de proxy laten weten dat de bezoeker HTTPS gebruikt, meestal met `X-Forwarded-Proto`. Voor Apache kan dit als lokale aanvulling in `.htaccess` (de updater laat dit blok staan):
 
-Niet iedere versie kan zonder aanvullende handelingen worden teruggezet naar een eerdere versie.
+```apache
+# Lokale aanvullingen (behouden door de updater)
+SetEnvIf X-Forwarded-Proto "^https$" HTTPS=on
+```
 
-Databasemigraties kunnen wijzigingen bevatten die niet compatibel zijn met oudere releases.
+Vertrouwde proxy's stel je in via `storage/proxy.json`. Vertrouw doorgestuurde headers alleen van je eigen proxy.
 
-Controleer daarom altijd de releasenotes en eventuele minimale downgradeversie voordat je een downgrade uitvoert.
+## Privacy en verantwoordelijkheid
 
-## Beveiliging en privacy
+Je gegevens blijven op je eigen server. Roict stuurt geen documenten naar een AI-dienst.
 
-NotitiaBase is ontworpen voor organisaties die zelf controle willen houden over hun informatievoorziening.
+Roict praat alleen met de buitenwereld als jij daarvoor kiest: bij het zoeken naar updates, connectors, website-import, externe inlogdiensten en het versturen van mail.
 
-### Eigen infrastructuur
-
-De kennisbanken, documenten en antwoordmachine draaien binnen de eigen hostingomgeving.
-
-De organisatie bepaalt zelf:
-
-- Waar gegevens worden opgeslagen.
-- Wie toegang heeft tot de informatie.
-- Hoe de infrastructuur wordt beveiligd.
-- Hoe backups worden uitgevoerd.
-- Welke externe koppelingen worden gebruikt.
-- Welke authenticatiemethoden worden toegestaan.
-
-### Geen externe AI-verwerking
-
-NotitiaBase gebruikt geen externe generatieve AI-dienst voor het verwerken van vragen of het samenstellen van antwoorden.
-
-Documenten worden voor deze functionaliteit niet naar een externe AI-aanbieder verzonden.
-
-### Externe communicatie
-
-Afhankelijk van de gebruikte functionaliteiten kan NotitiaBase communiceren met externe systemen.
-
-Dit kan bijvoorbeeld plaatsvinden bij:
-
-- Het downloaden van updates.
-- Website-import.
-- Externe connectors.
-- Externe authenticatiediensten.
-- Het verzenden van e-mailuitnodigingen.
-
-Self-hosted betekent daarom niet automatisch dat een installatie volledig zonder netwerkverkeer functioneert.
-
-### Toegangsbeheer
-
-NotitiaBase biedt functionaliteiten voor:
-
-- Gebruikersbeheer.
-- Rollen en toegangsrechten.
-- Organisatiegebonden rechtenbeleid.
-- Tweestapsverificatie.
-- Zakelijke authenticatiemethoden.
-- Auditlogging.
-
-### Verantwoordelijkheid van de beheerder
-
-De beheerder van de installatie blijft verantwoordelijk voor:
-
-- Veilige serverconfiguratie.
-- Tijdige beveiligingsupdates.
-- HTTPS-certificaten.
-- Databasebeveiliging.
-- Bestandsrechten.
-- Backups en herstelprocedures.
-- Correcte inrichting van toegangsrechten.
-- Beveiliging van externe koppelingen.
-- Naleving van toepasselijke wet- en regelgeving.
-
-Het gebruik van NotitiaBase maakt een organisatie niet automatisch AVG-compliant of gecertificeerd volgens een beveiligingsstandaard.
+De beheerder blijft verantwoordelijk voor een veilige server, HTTPS, back-ups, de juiste rechten en het naleven van wet- en regelgeving. Roict maakt een organisatie niet vanzelf AVG-proof; er zit wel een sjabloon voor een privacyverklaring en een gegevensexport per gebruiker in.
 
 ## Veelgestelde vragen
 
-### Is NotitiaBase gratis?
+**Is Roict gratis?**
+Ja, voor 15 gebruikers, ook commercieel. Alle apps zijn op dit moment inbegrepen.
 
-Ja. NotitiaBase is gratis te gebruiken met maximaal 15 gebruikers.
+**Moet ik alle apps gebruiken?**
+Nee. Zet alleen aan wat je nodig hebt. Je kunt Roict bijvoorbeeld alleen voor vergaderen gebruiken.
 
-Alle functionaliteiten zijn beschikbaar binnen deze gebruikerscapaciteit.
+**Gebruikt Roict AI?**
+Nee. Er is geen taalmodel en geen API-sleutel nodig. De zoek- en antwoordmachine is eigen code en werkt deterministisch.
 
-### Zijn er betaalde functionaliteiten?
-
-Nee. NotitiaBase kent geen betaalde functiemodules of beperkte gratis editie.
-
-Alleen aanvullende gebruikerscapaciteit is betaald.
-
-### Heb ik een Enterprise-licentie nodig voor SAML of LDAP?
-
-Nee. Alle ondersteunde authenticatiemethoden zijn ook beschikbaar binnen de gratis gebruikerscapaciteit.
-
-### Kan ik NotitiaBase commercieel gebruiken?
-
-NotitiaBase is bedoeld voor professioneel gebruik door organisaties en particulieren. Het gebruik is onderworpen aan de toepasselijke softwarelicentievoorwaarden.
-
-### Gebruikt NotitiaBase AI?
-
-NotitiaBase gebruikt geen generatieve AI of externe taalmodellen voor het samenstellen van antwoorden.
-
-Het platform beschikt over een eigen deterministische zoek- en antwoordmachine.
-
-### Heb ik een OpenAI- of andere AI-API-sleutel nodig?
-
+**Heb ik een zoekserver, GPU of Node.js nodig?**
 Nee.
 
-### Heb ik een aparte zoekserver nodig?
+**Kan het op gewone webhosting?**
+Ja, als de hoster aan de systeemvereisten voldoet. SSH is niet nodig, wel handig.
 
-Nee. Een afzonderlijke Elasticsearch-, OpenSearch- of andere zoekserver is niet vereist.
+**Ik gebruik nog Notitiabase of KnowledgeCore. Wat moet ik doen?**
+Niets bijzonders. Werk bij via Beheer → Updates en backups. De updater stapt vanzelf over naar deze repository.
 
-### Heb ik een GPU nodig?
+**Kan ik later meer gebruikers toevoegen?**
+Ja, met licentiecodes in Beheer → Licenties, zonder opnieuw te installeren.
 
-Nee. NotitiaBase vereist geen gespecialiseerde AI-hardware.
+**Zijn antwoorden altijd juist?**
+Nee. Een antwoord is zo goed als de documenten waar het uit komt. Daarom staat de bron er altijd bij.
 
-### Kan NotitiaBase op gewone webhosting draaien?
+**Is Roict open source?**
+Nee. Deze repository verspreidt alleen de releasepakketten en productinformatie.
 
-Ja, mits de hostingomgeving voldoet aan de systeemvereisten.
+## Releases in deze repository
 
-### Heb ik SSH-toegang nodig?
+Elke release heeft een tag `vX.Y.Z` en de drie bestanden `roict-X.Y.Z.zip`, `.zip.sha256` en `.zip.sig`. Gebruik altijd die zip; de "Source code"-archieven die GitHub zelf toevoegt zijn geen installatiepakket.
 
-Nee. NotitiaBase beschikt over een webgebaseerde installatieomgeving en ingebouwde updater.
+De releasenotes noemen nieuwe functies, verbeteringen, migraties, aandachtspunten bij het bijwerken en de `min-downgrade`.
 
-Afhankelijk van de hostingomgeving kan SSH-toegang wel handig zijn voor beheer en probleemoplossing.
+De huidige reeks is 0.9.x, op weg naar 1.0.
 
-### Kan ik NotitiaBase in Docker draaien?
+**[Nieuwste release](https://github.com/rorymeijer/roict-releases/releases/latest)** · **[Volledige geschiedenis](https://github.com/rorymeijer/roict-releases/releases)**
 
-Ja. NotitiaBase kan worden uitgevoerd binnen een geschikte Docker-omgeving.
+## Eerdere namen en oude releases
 
-### Kan ik mijn bestaande Confluence- of Jira-informatie gebruiken?
+| Periode | Naam | Pakketnaam |
+|---|---|---|
+| tot en met 0.9.16 | KnowledgeCore | `knowledgecore-X.Y.Z.zip` |
+| 0.9.16 tot en met 0.9.41 | Notitiabase | `notitiabase-X.Y.Z.zip` |
+| vanaf 0.9.42 | Roict | `roict-X.Y.Z.zip` |
 
-Ja. NotitiaBase beschikt over connectors voor Confluence en Jira.
-
-### Kan ik PDF-documenten importeren?
-
-Ja, mits de PDF-documenten beschikken over een bruikbare tekstlaag.
-
-### Kan ik meerdere kennisbanken aanmaken?
-
-Ja. NotitiaBase ondersteunt meerdere kennisbanken en werkruimtes.
-
-### Kan ik later meer gebruikers toevoegen?
-
-Ja. De gebruikerscapaciteit kan worden uitgebreid met aanvullende licenties.
-
-### Moet ik opnieuw installeren wanneer ik aanvullende licenties aanschaf?
-
-Nee. Aanvullende gebruikerslicenties kunnen worden beheerd binnen de bestaande installatie.
-
-### Is NotitiaBase open source?
-
-Nee. NotitiaBase is propriëtaire software.
-
-Deze openbare GitHub-repository wordt gebruikt voor de distributie van releasepakketten en bijbehorende informatie. De broncode wordt niet openbaar beschikbaar gesteld via deze repository.
-
-### Zijn mijn antwoorden altijd correct?
-
-Nee. Antwoorden zijn gebaseerd op de beschikbare broninformatie.
-
-Onvolledige, verouderde of onjuiste bronnen kunnen leiden tot onvolledige of onjuiste antwoorden. Gebruikers kunnen daarom altijd de oorspronkelijke bron raadplegen.
-
-## Ontwikkeling en releases
-
-NotitiaBase wordt actief ontwikkeld.
-
-Nieuwe functionaliteiten, verbeteringen, beveiligingsverbeteringen en bugfixes worden beschikbaar gesteld via GitHub Releases.
-
-De huidige ontwikkelreeks is 0.9.x.
-
-### Releasepakketten
-
-Iedere release wordt gepubliceerd met een versietag in het formaat:
-
-`vX.Y.Z`
-
-Een release bevat:
-
-| Bestand | Omschrijving |
-|---|---|
-| `notitiabase-X.Y.Z.zip` | Volledig installatiepakket |
-| `notitiabase-X.Y.Z.zip.sha256` | SHA-256-controlesom |
-
-De automatisch door GitHub gegenereerde Source Code-archieven zijn niet de installatiepakketten van NotitiaBase.
-
-Gebruik voor installatie altijd het bijbehorende `notitiabase-X.Y.Z.zip`-bestand.
-
-### Releasenotes
-
-De releasenotes bevatten informatie over:
-
-- Nieuwe functionaliteiten.
-- Verbeteringen.
-- Bugfixes.
-- Databasemigraties.
-- Compatibiliteit.
-- Eventuele downgradebeperkingen.
-- Aandachtspunten bij installatie en updates.
-
-**[Bekijk de nieuwste release](https://github.com/rorymeijer/notitiabase-releases/releases/latest)**
-
-**[Bekijk de volledige releasegeschiedenis](https://github.com/rorymeijer/notitiabase-releases/releases)**
+Deze repository bevat ook de oudere releases onder hun oude pakketnaam. De updater accepteert alle drie de namen. Een installatie op een oude versie zoekt eerst hier en valt terug op de oude repositories als dat nodig is, dus je hoeft niets aan te passen.
 
 ## Softwarelicentie
 
-NotitiaBase is propriëtaire software.
+Roict is propriëtaire software. Copyright © 2026 Rory Meijer. Alle rechten voorbehouden.
 
-Alle rechten zijn voorbehouden aan de rechthebbende.
-
-De beschikbaarheid van gratis gebruikerslicenties betekent niet dat NotitiaBase open source is.
-
-Het gebruik van NotitiaBase is onderworpen aan de toepasselijke softwarelicentievoorwaarden.
-
-Deze repository dient als distributiekanaal voor releasepakketten en productinformatie. De broncode van NotitiaBase wordt niet openbaar beschikbaar gesteld via deze repository.
+Gratis gebruikersplekken betekenen niet dat Roict open source is. Het gebruik valt onder de licentievoorwaarden in `LICENSE` in elk pakket (Nederlands recht).
 
 ## English summary
 
-**Your knowledge. Your infrastructure. Your control.**
+**Roict** is a self-hosted work platform for organisations: a bare **Base** (sign-in, users, teams, permissions, admin, updates, search) with **apps** on top that you switch on as needed.
 
-NotitiaBase is a professional self-hosted knowledge management platform that enables organizations to collect, organize, search and access their information through a centralized environment.
+- **Roict Know**: knowledge bases with a deterministic search and answer engine and verifiable source citations. No generative AI.
+- **Roict Meet**: board meetings with agendas, documents, minutes, voting and a branded meeting book.
+- **Roict Do**, **Insight**, **Write / Sheets / Show**, **Graph**, **Connect**, **Spaces**, **Digest**, **Calc**, **Guide**, plus SAML, AD FS, OIDC, LDAP and SCIM sign-in apps.
 
-NotitiaBase includes its own deterministic search and answer engine. Answers are composed of existing source passages and include references to the original documents and document versions.
+Free for up to 15 users, commercial use included; all apps are currently included. Runs on PHP 8.3/8.4 with MySQL 8+ or MariaDB 10.11+. No search server, GPU or AI service needed.
 
-No generative AI, external language models or external search services are required.
+Every release is signed (Ed25519) and ships with a SHA-256 checksum; the built-in updater verifies both before installing. Download `roict-X.Y.Z.zip`, point your document root to `public/` and open `/install.php`.
 
-### Key features
+The interface and documentation are in Dutch, with an English interface available. Roict was previously called Notitiabase and KnowledgeCore; existing installations update seamlessly.
 
-- Self-hosted knowledge management.
-- Multiple knowledge bases and workspaces.
-- Deterministic search and answer engine.
-- Verifiable answers with source references.
-- Document import.
-- External connectors.
-- Knowledge graph.
-- User and permission management.
-- LDAP, AD FS, SAML and OpenID Connect.
-- Two-factor authentication.
-- Audit logging.
-- Built-in updater.
-- PHP and MySQL/MariaDB-based architecture.
-
-### One platform. All features.
-
-NotitiaBase is free for up to 15 users.
-
-All features are included. There are no restricted free editions, premium feature modules or feature-based paywalls.
-
-Additional licenses are only required when more user capacity is needed.
-
-### Requirements
-
-- PHP 8.3 or 8.4.
-- MySQL 8.0+ or MariaDB 10.11+.
-- Apache or Nginx.
-- HTTPS.
-
-### Installation
-
-1. Download the latest NotitiaBase release package.
-2. Extract the ZIP archive.
-3. Upload the files to your hosting environment.
-4. Configure the document root to point to `public/`.
-5. Open `/install.php`.
-6. Follow the installation wizard.
-
-The application interface and primary documentation are in Dutch.
-
-NotitiaBase is proprietary software. This repository distributes release packages and does not provide public access to the application source code.
-
-**[Download the latest release](https://github.com/rorymeijer/notitiabase-releases/releases/latest)**
+**[Download the latest release](https://github.com/rorymeijer/roict-releases/releases/latest)**
 
 ---
 
-# NotitiaBase
+**Roict** · Jouw kennis. Jouw vergaderingen. Jouw infrastructuur.
 
-**Jouw kennis. Jouw infrastructuur. Jouw controle.**
-
-Professioneel kennismanagement. Zonder generatieve AI. Zonder betaalmuur voor functionaliteiten.
-
-**Gratis starten met 15 gebruikers. Groeien wanneer jij dat wilt.**
-
-[Download NotitiaBase](https://github.com/rorymeijer/notitiabase-releases/releases/latest) · [Releases](https://github.com/rorymeijer/notitiabase-releases/releases)
-
-Copyright © 2026 Rory Meijer — All rights reserved.
+Copyright © 2026 Rory Meijer. Alle rechten voorbehouden.
